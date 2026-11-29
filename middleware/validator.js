@@ -1,20 +1,23 @@
 const { validationResult } = require("express-validator");
 
 const checkValidation = (req, res, next) => {
-  const error = validationResult(req);
-  let obj = {};
+  const errors = validationResult(req);
 
-  error?.errors?.forEach((err) => {
-    obj[err.path] = err.msg;
-  });
-  if (Object.keys(obj).length > 0) {
-    throw {
+  if (!errors.isEmpty()) {
+    const obj = {};
+
+    errors.array().forEach((err) => {
+      obj[err.path] = err.msg;
+    });
+
+    return next({
       status: 400,
+      message: "Validation Error",
       error: obj,
-    };
+    });
   }
+
   next();
 };
-module.exports = {
-  checkValidation,
-};
+
+module.exports = { checkValidation };

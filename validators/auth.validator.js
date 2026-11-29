@@ -3,10 +3,11 @@ const { body } = require("express-validator");
 const authValidator = () => [
   body("email").isEmail().withMessage("email is invalid"),
   body("password")
-    .isLength({ min: 5, max: 15 })
-    .withMessage("your password must be between 5-15 charactor"),
+  .isLength({ min: 5, max: 15 })
+  .withMessage("your password must be between 5-15 charactor"),
 ];
 const registerValidator = () => [
+  body("email").isEmail().withMessage("email is invalid"),
   body("name")
     .isLength({ min: 5, max: 15 })
     .withMessage("your name must be between 5-15 charactor"),
