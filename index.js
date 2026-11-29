@@ -6,11 +6,38 @@ const {
   registerValidator,
 } = require("./validators/auth.validator");
 const { checkValidation } = require("./middleware/validator");
+const { uploadFile } = require("./middleware/multer");
 require("./config/mongo.config");
 const app = express();
 const PORT = 3000;
 app.use(express.json());
 app.use(express.urlencoded());
+app.use(express.static("uploads"));
+// upload routes
+app.post("/upload", uploadFile.single("image"), async (req, res, next) => {
+  console.log(req.file);
+  res.send(req.file);
+});
+app.post(
+  "/upload-multi",
+  uploadFile.array("image", 3),
+  async (req, res, next) => {
+    console.log(req.files);
+    res.send(req.files);
+  },
+);
+app.post(
+  "/upload-fields",
+  uploadFile.fields([
+    { name: "image", maxCount: 1 },
+    { name: "cover", maxCount: 1 },
+  ]),
+  async (req, res, next) => {
+    console.log(req.files);
+    res.send(req.files);
+  },
+);
+//////////////////////////
 app.post("/login", authValidator(), checkValidation, async (req, res, next) => {
   res.send(req.body);
 });
