@@ -1,0 +1,22 @@
+ul {
+  display: flex;
+}
+li {
+  width: fit-content;
+  padding: 20px;
+  text-decoration: dashed;
+}
+a {
+  text-decoration: none;
+}
+.name {
+  background-color: whitesmoke;
+  font-size: 20px;
+}
+.name:hover {
+  background-color: yellow;
+}
+.date {
+  font-size: 10px;
+  padding-left: 5px;
+}
