@@ -4,8 +4,15 @@ const allRouters = require("./router");
 const serveFavicon = require("serve-favicon");
 const path = require("path");
 const serveIndex = require("serve-index");
+const dotenv = require("dotenv");
 const app = express();
-const PORT = 3000;
+
+// setting environment
+dotenv.config();
+const environment = process.env.NODE_ENV;
+dotenv.config({
+  path: path.join(__dirname, `.env.${environment}`),
+});
 app.use(serveFavicon(path.join(__dirname, "public", "icon.png")));
 app.use("/ftp", express.static("public"));
 app.use(
@@ -21,6 +28,6 @@ app.use(allRouters);
 
 app.use(NotFoundError);
 app.use(ErrorHandler);
-app.listen(PORT, () => {
-  console.log("app serverd successfully: http://localhost:" + PORT);
+app.listen(process.env.PORT, () => {
+  console.log("app serverd successfully: http://localhost:" + process.env.PORT);
 });
